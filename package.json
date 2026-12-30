@@ -1,0 +1,19 @@
+{
+  "name": "lakhvir-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./",
+    "preview": "vite preview",
+    "offline": "npm run build && node offline.mjs"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/caveat": "^6.0.2",
+    "@fontsource-variable/dm-sans": "^6.0.2",
+    "@fontsource-variable/inter-tight": "^6.0.2"
+  }
+}
