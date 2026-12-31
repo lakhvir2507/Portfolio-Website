@@ -51,6 +51,15 @@ const post = id => `https://www.linkedin.com/feed/update/urn:li:activity:${id}/`
 const count = n => String(n).padStart(2, '0')
 const events = [
   {
+    title: 'A1Asset AI Studio Hackathon', year: 2026,
+    award: '1st place · Grand Prize', score: '90.5',
+    project: 'LocalLift AI',
+    summary: 'I built and deployed LocalLift AI solo in seven days. It helps small businesses spot slow sales days, plan promotions in seven languages and check whether a discount could cost them money.',
+    announcement: 'https://www.linkedin.com/posts/lakhvir-singh-7047162b3_hackathonwinner-a1assetai-artificialintelligence-ugcPost-7544434686937223168-M_Yb/',
+    demo: 'https://a1-assest-hackathon.vercel.app/',
+    repo: 'https://github.com/lakhvir2507/A1-Assest'
+  },
+  {
     title: 'Odoo × Jalandhar Hackathon', host: 'Lovely Professional University', year: 2026,
     summary: 'Our team reached the in-person final at LPU with SOLVIX, a platform for managing solar installations.',
     activity: '7532534571603632128'
@@ -81,7 +90,26 @@ const events = [
     activity: '7307420136984973312'
   }
 ]
-$('.events').innerHTML = events.map(({title, host, year, summary, activity}, i) => `
+function renderEvent(event, i) {
+  const { title, host, year, summary, activity, award } = event
+  if (award) return `
+    <article class="winner">
+      <div class="result">
+        <small>${icon('trophy')} ${award}</small>
+        <h3>${title} ${year}</h3>
+        <div class="score"><strong>${event.score}</strong> / 100</div>
+      </div>
+      <div>
+        <h3>${event.project}</h3>
+        <p>${summary}</p>
+        <div class="award-links">
+          <a class="text-link" target="_blank" rel="noopener" href="${event.announcement}">LinkedIn post ${icon('external')}</a>
+          <a class="text-link" target="_blank" rel="noopener" href="${event.demo}">Live demo ${icon('external')}</a>
+          <a class="text-link" target="_blank" rel="noopener" href="${event.repo}">GitHub ${icon('external')}</a>
+        </div>
+      </div>
+    </article>`
+  return `
   <article>
     <small>${count(i+1)} / ${year}</small>
     <div><h3>${title}</h3><p>${host}</p></div>
@@ -90,7 +118,9 @@ $('.events').innerHTML = events.map(({title, host, year, summary, activity}, i) 
       <a class="text-link" target="_blank" rel="noopener" href="${post(activity)}"
          aria-label="View ${title} participation certificate on LinkedIn">View certificate on LinkedIn ${icon('external')}</a>
     </div>
-  </article>`).join('')
+    </article>`
+}
+$('.events').innerHTML = events.map(renderEvent).join('')
 $('#event-count').textContent = count(events.length)
 
 // Use issuer records where available, otherwise link to the original certificate.
